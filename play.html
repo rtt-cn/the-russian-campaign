@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+	<meta name="viewport" content="width=device-width, height=device-height, user-scalable=no, interactive-widget=resizes-content, viewport-fit=cover">
+	<meta name="theme-color" content="#e2cfab">
+	<meta charset="UTF-8">
+	<title>苏联卫国战争</title>
+	<link rel="icon" href="/favicon.svg">
+	<link rel="stylesheet" href="/fonts/fonts.css">
+	<link rel="stylesheet" href="/common/client.css">
+	<link rel="stylesheet" href="play.css?v=20261205">
+	<script defer src="/common/client.js?v=20261205"></script>
+	<script defer src="play.js?v=20261205"></script>
+</head>
+<body>
+<header>
+	<div id="toolbar">
+		<details>
+			<summary aria-label="对局菜单"><img src="/images/cog.svg" alt=""></summary>
+			<menu>
+				<li><a href="info/rules.html" target="_blank">规则</a>
+				<li><a href="about.html" target="_blank">关于</a>
+				<li class="separator">
+				<li id="grid_menu" class="checked" onclick="toggle_grid()">六角格
+				<li onclick="fitToWidth()">适配宽度
+			</menu>
+		</details>
+		<details>
+			<summary aria-label="辅助表"><img src="/images/wooden-sign.svg" alt=""></summary>
+			<menu>
+				<li onclick="open_dialog('crt_dialog')">战斗结果表
+				<li onclick="open_dialog('arrivals_dialog')">增援表
+				<li onclick="open_dialog('terrain_dialog')">地形与天气
+				<li onclick="open_dialog('casualties_dialog')">伤亡池
+				<li class="separator">
+				<li id="rail_menu" class="unchecked" onclick="toggle_rail_control()">铁路控制
+			</menu>
+		</details>
+	</div>
+</header>
+
+<section id="phase_panel" aria-label="回合阶段">
+	<div class="panel_title">回合阶段</div>
+	<div id="phase_list"></div>
+	<div id="turn_info"></div>
+	<div id="phase_actions"></div>
+	<div id="hex_status"></div>
+</section>
+
+<aside>
+	<div id="roles">
+		<div class="role" id="role_Axis">
+			<div class="role_name">轴心</div>
+			<div class="role_stat" id="axis_stat"></div>
+			<div class="role_user"></div>
+		</div>
+		<div class="role" id="role_Soviet">
+			<div class="role_name">苏联</div>
+			<div class="role_stat" id="soviet_stat"></div>
+			<div class="role_user"></div>
+		</div>
+	</div>
+	<div id="log"></div>
+</aside>
+
+<main data-min-zoom="0.2" data-max-zoom="5">
+	<div id="mapwrap">
+		<div id="map"></div>
+	</div>
+</main>
+
+<dialog id="crt_dialog" class="trc_dialog">
+	<div class="dialog_head"><span>战斗结果表（CRT）</span><button type="button" onclick="close_dialog('crt_dialog')">✕</button></div>
+	<div class="dialog_body" id="crt_dialog_body"></div>
+</dialog>
+<dialog id="arrivals_dialog" class="trc_dialog">
+	<div class="dialog_head"><span>增援表</span><button type="button" onclick="close_dialog('arrivals_dialog')">✕</button></div>
+	<div class="dialog_body" id="arrivals_dialog_body"></div>
+</dialog>
+<dialog id="terrain_dialog" class="trc_dialog">
+	<div class="dialog_head"><span>地形与天气</span><button type="button" onclick="close_dialog('terrain_dialog')">✕</button></div>
+	<div class="dialog_body" id="terrain_dialog_body"></div>
+</dialog>
+<dialog id="casualties_dialog" class="trc_dialog">
+	<div class="dialog_head"><span>伤亡池</span><button type="button" onclick="close_dialog('casualties_dialog')">✕</button></div>
+	<div class="dialog_body" id="casualties_dialog_body"></div>
+</dialog>
+<dialog id="choice_dialog" class="trc_dialog">
+	<div class="dialog_head"><span>战斗选择</span></div>
+	<div class="dialog_body" id="choice_dialog_body"></div>
+</dialog>
+</body>
+</html>
